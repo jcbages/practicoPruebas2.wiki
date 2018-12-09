@@ -66,6 +66,10 @@ El segundo script se encargaba de firmar el archivo .apk resultante con una llav
 
 La ejecución de ambos scripts tomó aproximadamente 3 horas. El resultado se subió a GitHub para acceder a este de forma fácil desde la instancia de Google Cloud. El repositorio se puede encontrar [aquí](https://github.com/jcbages/mutants).
 
+# Mutantes dañados
+
+Mientras corrían los scripts que agregan el permiso a Internet, se encontró que había un mutante dañado, la carpeta del mutante es `com.evancharlton.mileage-mutant1520` y se encontró que el archivo .apk no estaba sino en cambio un .apk.filepart. Se decidió eliminar el mutante del proyecto.
+
 # Reporte
 
 Los resultados de las pruebas al correrlas sobre cada mutante son:
@@ -85,6 +89,9 @@ Para extraer los logs se hizo uso de la utilidad `adb logcat` limpiando el conte
 
 ## Automatización
 La ejecución de cada mutante requiere una serie de pasos que incluyen limpiar archivos viejos, crear carpetas para guardar logs y capturas de pantalla, correr las pruebas y guardar los resultados en una carpeta específica para cada mutante. Para poder simplificar esto se creo un script que realiza cada uno de los pasos para un mutante dado. La implementación de este script se puede ver en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/run.sh).
+
+# Entorno
+La parte que mas tomo tiempo durante el proyecto fue configurar la instancia de Google Cloud. Para esta se instaló `ruby 2.3.1` usando el gestor de versiones `rvm`. De igual manera se instalo `Java 8 Oracle`. Se copiaron las llaves de seguridad necesarias para acceder a github `idpart.ssh` y para firmar las aplicaciones `debug.keystore`. También fue necesario instalar las herramientas de Android SDK desde la página oficial y utilizar el `sdkmanager` para instalar las herramientas faltantes. Por último se instalaron los paquetes necesarios para la ejecución de la virtualización embebida para así poder correr el emulador.
 
 # Ejecución
 
@@ -107,6 +114,30 @@ Este script se encarga de publicar los resultados de todos los mutantes sobre lo
 Como se mencionó antes, los resultados se subieron a un repositorio común al cual cada instancia tiene acceso. Para evitar condiciones de carrera al momento de subir los resultados se usó una rama por cada instancia. El repositorio de los resultados se puede ver en [este enlace](https://github.com/jcbages/practico-results).
 
 Una vez se tuvieron todos los branch con resultados fue posible hacer merge de todos estos en el branch master con el fin de unificarlos y analizarlos.
+
+## Instrucciones remotas
+Ya que se creó un número considerable de instancias de Google Cloud, se hicieron distintos scripts para poder ejecutar comandos al mismo tiempo a través de SSH. A continuación se describen estos scripts:
+
+### Script 1
+Este script se encarga de crear una imagen de disco identica a la imagen base. La imagen base contiene todo lo necesario para correr las pruebas incluyendo lo que se describió en la sección de entorno y todos los repositorios del proyecto. La implementación de este script se encuentra en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/scripts/create_instances.sh).
+
+### Script 2
+Este script se encarga de crear una instancia para cada una de las imágenes que se crearon usando el script anterior. La implementación de este script se encuentra en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/scripts/create_vms.sh).
+
+### Script 3
+Este script se encarga de correr el comando `git pull origin master` sobre el repositorio con los scripts que corren las pruebas para mantenerse actualizado con los últimos cambios a estos. La implementación de este script se encuentra en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/scripts/test_vm.sh).
+
+### Script 4
+Este script se encarga de iniciar el emulador de Android en cada una de las instancias de Google Cloud creadas. La implementación de este script se encuentra en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/scripts/init_emulators.sh).
+
+### Script 5
+Este script se encarga de validar que los emuladores hayan iniciado con éxito en cada una de las instancias de Google Cloud creadas. La implementación de este script se encuentra en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/scripts/ping_all.sh).
+
+### Script 6
+Este script se encarga de correr las pruebas con el archivo de batch que le corresponde a cada una de las instancias. Es decir, especificando el trabajo que debe realizar cada instancia. La implementación de este script se encuentra en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/scripts/runall.py). 
+
+### Script 7
+Este script se encarga de detener todas las instancias de Google Cloud creadas. La implementación de este script se encuentra en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/scripts/stop_vm.sh).
 
 # VRT
 Teniendo todos los resultados, se hizo en una única máquina VRT de las capturas tomadas en los mutantes contra el baseline.
