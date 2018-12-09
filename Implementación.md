@@ -66,6 +66,26 @@ El segundo script se encargaba de firmar el archivo .apk resultante con una llav
 
 La ejecución de ambos scripts tomó aproximadamente 3 horas. El resultado se subió a GitHub para acceder a este de forma fácil desde la instancia de Google Cloud. El repositorio se puede encontrar [aquí](https://github.com/jcbages/mutants).
 
+# Reporte
+
+Los resultados de las pruebas al correrlas sobre cada mutante son:
+
+ - Reporte HTML con información de la ejecución de los flujos
+ - Capturas de pantalla tomadas en los flujos
+ - Logs extraídos del emulador que corría las pruebas
+
+## Reporte HTML
+Para obtener este reporte se hizo uso de las opciones `--format html` y `--out report.html` que provee Calabash.
+
+## Capturas de pantalla
+Las capturas de pantalla se tomaban de manera arbitraria durante las pruebas y se guardaban en una carpeta `screenshots`.
+
+## Logs
+Para extraer los logs se hizo uso de la utilidad `adb logcat` limpiando el contenido de estos antes de cada escenario y guardando el estado actual de estos al terminar de correr cada escenario. Para esto se modificó el lifecycle de Calabash en el archivo `app_life_cycle_hooks.rb` agregando los comandos respectivos.
+
+# Automatización
+La ejecución de cada mutante requiere una serie de pasos que incluyen limpiar archivos viejos, crear carpetas para guardar logs y capturas de pantalla, correr las pruebas y guardar los resultados en una carpeta específica para cada mutante. Para poder simplificar esto se creo un script que realiza cada uno de los pasos para un mutante dado. La implementación de este script se puede ver en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/run.sh).
+
 # Ejecución
 
-Una vez se tuvieron las pruebas de Calabash listas se pudo notar que su ejecución era demasiado lenta. En la instancia de Google Cloud que se mencionó en la estrategia de pruebas duraba entre 6 y 8 minutos la ejecución de las pruebas sobre cada mutante incluso después de haber hecho la reducción mencionada antes. Esto multiplicado por el número de mutantes da un tiempo total de aproximadamente 175 horas. Con el fin de incrementar la velocidad de ejecución de las pruebas se crearon múltiples instancias de Google Cloud y se distribuyó el trabajo entre estas.
+Una vez se tuvieron las pruebas de Calabash listas se pudo notar que su ejecución era demasiado lenta. En la instancia de Google Cloud que se mencionó en la estrategia de pruebas duraba entre 6 y 8 minutos la ejecución de las pruebas sobre cada mutante incluso después de haber hecho la reducción mencionada antes. Esto multiplicado por el número de mutantes da un tiempo total de aproximadamente 175 horas. Con el fin de incrementar la velocidad de ejecución de las pruebas se crearon múltiples instancias de Google Cloud y se distribuyó el trabajo entre estas. Especificamente se usaron 93 instancias donde cada una procesaba 16 mutantes diferentes. El resultado 
