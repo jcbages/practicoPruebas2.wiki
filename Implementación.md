@@ -46,6 +46,20 @@ Una vez se corrieron los escenarios para los features descritos anteriormente. E
 
 Una vez hecho esto se pudieron eliminar los features History Feature y Statistics Feature. Esto se pudo hacer ya que en los features eliminados se requería inicializar la aplicación insertando registros de tanqueo. Sin embargo, esto también se hace en los escenarios de Fillup Feature y por ende se podían combinar los escenarios de tal forma que se ejecutaban más rápido sin dejar de probar los mismos flujos.
 
+# Permisos
+
+Calabash exige que las aplicaciones tengan permiso a Internet para poder ejecutar las pruebas. Sin embargo esto no ocurre en la aplicación Mileage. Para solucionar esto se realizaron dos scripts que agregaron este permiso sobre todos los mutantes de la siguiente forma:
+
+## Script 1
+El primer script se encargaba de agregar el permiso a Internet siguiendo estos pasos sobre cada mutante:
+
+ - Decompilar el archivo .apk del mutante usando la utilidad Apktool
+ - Modificar el archivo AndroidManifest.xml agregando el permiso de Internet
+ - Generar nuevamente el archivo .apk con el AndroidManifest.xml modificado
+
+## Script 2
+El segundo script se encargaba de firmar el archivo .apk resultante con una llave de depuración genérica creada para este propósito.
+
 # Ejecución
 
-Una vez se tuvieron las pruebas de Calabash listas se pudo notar que su ejecución era demasiado lenta. En la instancia de Google Cloud que se mencionó en la estrategia de pruebas duraba entre 6 y 8 minutos la ejecución de las pruebas sobre cada mutante. Cabe aclarar que este tiempo es solo las pruebas de Calabash y no  Esto multiplicado por el número de mutantes da un tiempo total de aproximadamente 175 horas. Con el fin de incrementar la velocidad de ejecución de las pruebas se distribuyo el trabajo
+Una vez se tuvieron las pruebas de Calabash listas se pudo notar que su ejecución era demasiado lenta. En la instancia de Google Cloud que se mencionó en la estrategia de pruebas duraba entre 6 y 8 minutos la ejecución de las pruebas sobre cada mutante incluso después de haber hecho la reducción mencionada antes. Esto multiplicado por el número de mutantes da un tiempo total de aproximadamente 175 horas. Con el fin de incrementar la velocidad de ejecución de las pruebas se crearon múltiples instancias de Google Cloud y se distribuyó el trabajo entre estas.
