@@ -95,6 +95,7 @@ Una vez se tuvieron las pruebas de Calabash listas se pudo notar que su ejecuci�
 
 ## Automatización
 Con el fin de ejecutar rápidamente las instrucciones requeridas para correr las pruebas sobre un conjunto de mutantes y publicar los resultados a un repositorio, se hicieron dos script que automatiza este trabajo.
+Para llevar un monitoreo del estado de cada instancia se escribió en un archivo el último mutante procesado.
 
 ### Script 1
 Este script se encarga de correr las pruebas sobre una lista de mutantes dada como archivo de entrada. Cabe aclarar que previamente se dividió la lista de 1500 mutantes en archivos de 16 mutantes. Una vez se corren todas las pruebas este script llama al script 2 para publicar los resultados que se generaron. La implementación de este script se puede ver en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/worker.py).
