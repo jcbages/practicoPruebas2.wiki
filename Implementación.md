@@ -101,3 +101,6 @@ Este script se encarga de correr las pruebas sobre una lista de mutantes dada co
 
 ### Script 2
 Este script se encarga de publicar los resultados de todos los mutantes sobre los cuales se ejecutaron las pruebas. La forma en que lo hace es subiendo los resultados a Github en su propio branch dado un repositorio común `results`. La implementación de este script se puede ver en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/upload.sh).
+
+## Repositorio resultados
+Como se mencionó antes, los resultados se subieron a un repositorio común al cual cada instancia tiene acceso. Para evitar condiciones de carrera al momento de subir los resultados se usó una rama por cada instancia. El repositorio de los resultados se puede ver en [este enlace](https://github.com/jcbages/practico-results).
