@@ -91,7 +91,7 @@ La ejecución de cada mutante requiere una serie de pasos que incluyen limpiar a
 ## Paralelización
 Una vez se tuvieron las pruebas de Calabash listas se pudo notar que su ejecución era demasiado lenta. En la instancia de Google Cloud que se mencionó en la estrategia de pruebas duraba entre 6 y 8 minutos la ejecución de las pruebas sobre cada mutante incluso después de haber hecho la reducción mencionada antes. Esto multiplicado por el número de mutantes da un tiempo total de aproximadamente 175 horas. Con el fin de incrementar la velocidad de ejecución de las pruebas se crearon múltiples instancias de Google Cloud y se distribuyó el trabajo entre estas. Especificamente se usaron 93 instancias donde cada una procesaba 16 mutantes diferentes. El resultado de todos los mutantes se subió a un repositorio común por cada una de las instancias. Cabe mencionar que cada una de las instancias es idéntica a las otras y tienen las especificaciones que se mencionan en la estrategia de pruebas.
 
-![Trabajo entre instancias](https://todo.com)
+![Trabajo entre instancias](https://github.com/jcbages/practicoPruebas2/blob/master/images/instances.png?raw=true)
 
 ## Automatización
 Con el fin de ejecutar rápidamente las instrucciones requeridas para correr las pruebas sobre un conjunto de mutantes y publicar los resultados a un repositorio, se hicieron dos script que automatiza este trabajo.
