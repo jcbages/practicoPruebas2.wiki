@@ -29,4 +29,4 @@ Queremos correr flujos completos de la aplicación en general tomando capturas d
 
 # Tipos y niveles de pruebas a realizar
 
-Para este proyecto realizaremos pruebas de tipo regresión. Estos incluye también VRT (Visual Regression Testing) para comparar las capturas de pantalla que se tomen. Tendremos entonces flujos completos que muestren como se ve y se comporta la aplicación en un conjunto de escenarios. Es decir, los flujos corresponden a pruebas de nivel de aceptación.  
+Para este proyecto realizaremos pruebas de tipo regresión. Estos incluye también VRT (Visual Regression Testing) para comparar las capturas de pantalla que se tomen. Tendremos entonces flujos completos que muestren como se ve y se comporta la aplicación en un conjunto de escenarios. Es decir, los flujos corresponden a pruebas E2E (End-to-end).
