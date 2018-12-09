@@ -46,6 +46,8 @@ Una vez se corrieron los escenarios para los features descritos anteriormente. E
 
 Una vez hecho esto se pudieron eliminar los features History Feature y Statistics Feature. Esto se pudo hacer ya que en los features eliminados se requería inicializar la aplicación insertando registros de tanqueo. Sin embargo, esto también se hace en los escenarios de Fillup Feature y por ende se podían combinar los escenarios de tal forma que se ejecutaban más rápido sin dejar de probar los mismos flujos.
 
+En [este enlace](https://github.com/jcbages/practicoPruebas2/tree/master/features) se puede ver el código de los features implementados en Calabash.
+
 # Permisos
 
 Calabash exige que las aplicaciones tengan permiso a Internet para poder ejecutar las pruebas. Sin embargo esto no ocurre en la aplicación Mileage. Para solucionar esto se realizaron dos scripts que agregaron este permiso sobre todos los mutantes de la siguiente forma:
@@ -57,8 +59,12 @@ El primer script se encargaba de agregar el permiso a Internet siguiendo estos p
  - Modificar el archivo AndroidManifest.xml agregando el permiso de Internet
  - Generar nuevamente el archivo .apk con el AndroidManifest.xml modificado
 
+En [este enlace](https://github.com/jcbages/mutants/blob/master/add_internet.sh) se puede ver el código del script.
+
 ## Script 2
-El segundo script se encargaba de firmar el archivo .apk resultante con una llave de depuración genérica creada para este propósito.
+El segundo script se encargaba de firmar el archivo .apk resultante con una llave de depuración genérica creada para este propósito. En [este enlace](https://github.com/jcbages/mutants/blob/master/sign.sh) se puede ver el código del script.
+
+La ejecución de ambos scripts tomó aproximadamente 3 horas. El resultado se subió a GitHub para acceder a este de forma fácil desde la instancia de Google Cloud. El repositorio se puede encontrar [aquí](https://github.com/jcbages/mutants).
 
 # Ejecución
 
