@@ -83,9 +83,11 @@ Las capturas de pantalla se tomaban de manera arbitraria durante las pruebas y s
 ## Logs
 Para extraer los logs se hizo uso de la utilidad `adb logcat` limpiando el contenido de estos antes de cada escenario y guardando el estado actual de estos al terminar de correr cada escenario. Para esto se modificó el lifecycle de Calabash en el archivo `app_life_cycle_hooks.rb` agregando los comandos respectivos.
 
-# Automatización
+## Automatización
 La ejecución de cada mutante requiere una serie de pasos que incluyen limpiar archivos viejos, crear carpetas para guardar logs y capturas de pantalla, correr las pruebas y guardar los resultados en una carpeta específica para cada mutante. Para poder simplificar esto se creo un script que realiza cada uno de los pasos para un mutante dado. La implementación de este script se puede ver en [este enlace](https://github.com/jcbages/practicoPruebas2/blob/master/run.sh).
 
 # Ejecución
 
-Una vez se tuvieron las pruebas de Calabash listas se pudo notar que su ejecución era demasiado lenta. En la instancia de Google Cloud que se mencionó en la estrategia de pruebas duraba entre 6 y 8 minutos la ejecución de las pruebas sobre cada mutante incluso después de haber hecho la reducción mencionada antes. Esto multiplicado por el número de mutantes da un tiempo total de aproximadamente 175 horas. Con el fin de incrementar la velocidad de ejecución de las pruebas se crearon múltiples instancias de Google Cloud y se distribuyó el trabajo entre estas. Especificamente se usaron 93 instancias donde cada una procesaba 16 mutantes diferentes. El resultado 
+Una vez se tuvieron las pruebas de Calabash listas se pudo notar que su ejecución era demasiado lenta. En la instancia de Google Cloud que se mencionó en la estrategia de pruebas duraba entre 6 y 8 minutos la ejecución de las pruebas sobre cada mutante incluso después de haber hecho la reducción mencionada antes. Esto multiplicado por el número de mutantes da un tiempo total de aproximadamente 175 horas. Con el fin de incrementar la velocidad de ejecución de las pruebas se crearon múltiples instancias de Google Cloud y se distribuyó el trabajo entre estas. Especificamente se usaron 93 instancias donde cada una procesaba 16 mutantes diferentes. El resultado de todos los mutantes se subió a un repositorio común por cada una de las instancias. Cabe mencionar que cada una de las instancias es idéntica a las otras y tienen las especificaciones que se mencionan en la estrategia de pruebas.
+
+![Trabajo entre instancas](https://todo.com)
