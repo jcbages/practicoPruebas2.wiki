@@ -105,3 +105,5 @@ Este script se encarga de publicar los resultados de todos los mutantes sobre lo
 
 ## Repositorio resultados
 Como se mencionó antes, los resultados se subieron a un repositorio común al cual cada instancia tiene acceso. Para evitar condiciones de carrera al momento de subir los resultados se usó una rama por cada instancia. El repositorio de los resultados se puede ver en [este enlace](https://github.com/jcbages/practico-results).
+
+Una vez se tuvieron todos los branch con resultados fue posible hacer merge de todos estos en el branch master con el fin de unificarlos.
